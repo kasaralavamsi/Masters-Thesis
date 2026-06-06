@@ -1,0 +1,31 @@
+# Core (CPU) — required for the traditional baselines, statistics, explainers.
+# These are sufficient to run scripts/run_traditional.py and scripts/run_explain.py.
+scikit-learn>=1.3
+xgboost>=2.0
+pandas>=2.0
+numpy>=1.24
+scipy>=1.11
+shap>=0.44
+lime>=0.2.0.1
+pyyaml>=6.0
+
+# Anonymisation Stage 2 (NER). After install, also run:
+#   python -m spacy download en_core_web_sm
+spacy>=3.7
+
+# --- Optional GPU stack (LLMs). Install on a CUDA machine / Colab / Kaggle. ---
+# torch>=2.1
+# transformers>=4.40
+# peft>=0.10            # Llama-3 QLoRA
+# bitsandbytes>=0.43    # 4-bit quantisation
+# accelerate>=0.30
+# sentencepiece>=0.2
+
+# --- Optional: GPT-4 evaluation ---
+# openai>=1.30
+
+# --- Care Opinion API fetch ---
+# requests>=2.31
+
+# --- Testing ---
+# pytest>=8.0

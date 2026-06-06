@@ -1,0 +1,72 @@
+# =========================================================================
+#  Experiment configuration (mirrors src/config.py).
+#  This YAML is documentation-facing: it gives Chapter 4 a single, readable
+#  snapshot of every experimental setting. src/config.py remains the source
+#  of truth used by the code.
+# =========================================================================
+
+reproducibility:
+  seeds: [13, 42, 101, 2024, 7]   # five-seed protocol (Ch.3, S3.8)
+  global_seed: 42
+
+labels:
+  classes: [negative, neutral, positive]
+  rating_mapping:                 # 1-10 patient rating -> polarity (Ch.3, S3.3.1)
+    negative: [1, 2, 3, 4]
+    neutral:  [5, 6]
+    positive: [7, 8, 9, 10]
+
+splits:
+  test_size: 0.20
+  val_size: 0.10                  # of the training portion, stratified
+
+tfidf:                            # traditional baselines (Ch.3, Table 3.1)
+  ngram_range: [1, 2]
+  min_df: 3
+  max_df: 0.9
+  max_features: 50000
+  sublinear_tf: true
+
+models:
+  traditional: [logreg, svm, random_forest, xgboost, bilstm]
+  llm: [biobert, clinicalbert, llama3, gpt4]
+
+hf_checkpoints:
+  biobert: dmis-lab/biobert-base-cased-v1.1
+  clinicalbert: emilyalsentzer/Bio_ClinicalBERT
+  llama3: meta-llama/Meta-Llama-3-8B-Instruct
+openai_model: gpt-4o
+
+statistics:                       # H1 protocol (Ch.3, S3.8)
+  alpha: 0.05
+  h1_margin: 0.05                 # 5-point substantive-significance threshold
+  primary_test: wilcoxon_signed_rank
+  normality_precheck: shapiro_wilk
+  multiple_comparison_primary: bonferroni
+  multiple_comparison_secondary: benjamini_hochberg
+  bootstrap_iterations: 10000
+
+explainability:                   # H2 framework (Ch.3, S3.9)
+  methods: [lime, shap]
+  metrics: [comprehensiveness, stability, infidelity]
+  top_k_tokens: 5
+
+human_evaluation:                 # (Ch.3, S3.10)
+  reviewers: 3                    # 1 clinician + 2 patient advocates
+  explanations_per_model: 50
+  likert_scale: 5
+  dimensions: [relevance, trustworthiness]
+  krippendorff_alpha_target: 0.67
+
+ethics:                           # (Ch.3, S3.11)
+  anonymisation: [regex, spacy_ner]
+  encryption: AES-256
+  cloud_upload_raw: false
+  retention_years: 3              # GDPR Art. 5(1)(e)
+
+annotation:                       # (Ch.3, S3.4)
+  target_samples: [1500, 2000]
+  annotators: 2
+  adjudicators: 1
+  cohen_kappa_target: 0.70
+  pilot_gate_kappa: 0.60
